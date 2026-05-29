@@ -6,6 +6,7 @@ from bs4 import BeautifulSoup
 def fetch_html(url):
     response = requests.get(url)
     response.raise_for_status()
+    response.encoding = "utf-8"
     return response.text
 
 
@@ -34,6 +35,19 @@ def extract_rows(table, col):
             raise ValueError(f"Expected single character, got: {repr(char)}")
         data.append((x, char, y))
     return data
+
+
+def build_grid(data, max_x, max_y):
+    grid = [[" "] * (max_x + 1) for _ in range(max_y + 1)]
+    for x, char, y in data:
+        grid[max_y - y][x] = char
+    return grid
+
+
+def compute_grid_size(data):
+    max_x = max(x for x, _, _ in data)
+    max_y = max(y for _, _, y in data)
+    return max_x, max_y
 
 
 def parse_column_indices(header_row):
@@ -67,7 +81,10 @@ def main():
     except ValueError as e:
         print(f"Error: {e}")
         sys.exit(1)
-    print(f"Extracted {len(data)} rows")
+    max_x, max_y = compute_grid_size(data)
+    grid = build_grid(data, max_x, max_y)
+    for row in grid:
+        print("".join(row).upper())
 
 
 if __name__ == "__main__":

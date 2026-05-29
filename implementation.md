@@ -10,3 +10,16 @@
 8. Build a 2D grid, placing each character at its `(x, y)` position (empty cells = space)
 9. Flip y-axis when printing: `row index = max_y - y` so y=0 is at the bottom
 10. Print the grid to stdout in uppercase
+
+## Testing
+
+1. Install dependencies: `pip install -r requirements.txt`
+2. In one terminal, start the HTTP server from the project root:
+   ```
+   python -m http.server 8000
+   ```
+3. In another terminal, run the script against the test file:
+   ```
+   python main.py "http://localhost:8000/tests/test_1.html"
+   ```
+4. Verify the grid prints correctly to the terminal
